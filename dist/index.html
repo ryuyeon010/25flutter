@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root { --w: 1920; --h: 1080; }
+      html, body {
+        margin: 0; padding: 0; height: 100%;
+        background: #0b0c10; color: #e5e7eb; font-family: 'Noto Sans KR', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      /* Chrome-focused fixed canvas with scale-to-fit while preserving 16:9 */
+      .viewport {
+        position: fixed; inset: 0; display: grid; place-items: center;
+      }
+      .canvas {
+        width: calc(var(--w) * 1px);
+        height: calc(var(--h) * 1px);
+        transform-origin: top left;
+        background: #111827;
+        box-shadow: 0 10px 30px rgba(0,0,0,.5);
+        overflow: hidden;
+      }
+      /* Scale the 1920x1080 canvas to fit window */
+      @media (min-aspect-ratio: 16/9) {
+        .canvas { transform: scale(calc(100vh / (var(--h) * 1px))); }
+      }
+      @media (max-aspect-ratio: 16/9) {
+        .canvas { transform: scale(calc(100vw / (var(--w) * 1px))); }
+      }
+      /* Basic UI tokens */
+      .app {
+        width: 100%; height: 100%; display: flex; flex-direction: column;
+      }
+      header {
+        display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; background: #0f172a; border-bottom: 1px solid #1f2937;
+      }
+      header .title { font-size: 24px; font-weight: 600; }
+      main { flex: 1; padding: 32px; overflow: auto; }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="viewport">
+      <div class="canvas">
+        <div class="app">
+          <header>
+            <div class="title">Home</div>
+            <nav>
+              <a href="/index.html">Home</a>
+            </nav>
+          </header>
+          <main>
+            <section>
+  <h1 style="font-size: 48px; margin: 0 0 16px 0;">정적 사이트 홈</h1>
+  <p style="font-size: 18px; color: #cbd5e1;">1920×1080 기준으로 고정 캔버스를 브라우저 창에 맞춰 스케일합니다. Chrome에 최적화되었습니다.</p>
+  <ul style="margin-top:24px; line-height: 1.8;">
+    <li>기존 URL 유지: "/" - 출력 시 `index.html`</li>
+    <li>라우트 구성은 `routes.json`에서 관리</li>
+  </ul>
+</section>
+
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
